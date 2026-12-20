@@ -17,7 +17,7 @@ ponwrt-CI/
 ├── Scripts/
 │   └── Settings.sh           # 固件默认值调整（主机名、IP、WIFI、语言等）
 ├── .github/
-│   ├── scripts/              # 构建环境准备与报告收集脚本
+│   ├── scripts/              # 构建环境准备、PON 移除与报告收集脚本
 │   └── workflows/
 │       ├── PONWRT-5585F.yml  # 5585f-cu 编译入口
 │       ├── PONWRT-5585F-CT.yml # 5585f-ct 编译入口
@@ -37,9 +37,10 @@ ponwrt-CI/
 3. 恢复 `staging_dir`、`toolchain`、`ccache` 缓存
 4. 更新并安装 feeds
 5. 写入 `Config/5585f-cu.txt` 或 `Config/5585f-ct.txt`，执行 `Settings.sh` 调整默认值
-6. 准备 Go/LLVM/Rust 主机工具链
-7. 下载源码、并行编译（失败自动串行重试）
-8. 打包固件并发布 GitHub Release
+6. 执行 `remove-pon.sh` 应用 `remove-pon.patch`，移除 HG5585F 系列 PON 驱动、DTS 节点/触发器及配置
+7. 准备 Go/LLVM/Rust 主机工具链
+8. 下载源码、并行编译（失败自动串行重试）
+9. 打包固件并发布 GitHub Release
 
 ## 触发方式
 
@@ -55,6 +56,13 @@ ponwrt-CI/
 | --- | --- |
 | `PACKAGE` | 临时追加插件配置，多个配置用换行分隔 |
 | `TEST` | 仅生成配置文件并发布，不编译固件 |
+
+`PONWRT-5585F-CT` 额外支持以下参数：
+
+| 参数 | 说明 |
+| --- | --- |
+| `REPO` | 编译源码仓库，默认 `https://github.com/pbs05/ponwrt.git`，可选 `https://github.com/qwe-qaq/ponwrt.git` |
+| `BRANCH` | 编译源码分支，默认 `master` |
 
 ## 使用说明
 

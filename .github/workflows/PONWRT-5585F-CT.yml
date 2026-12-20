@@ -8,6 +8,19 @@ on:
   #仅手动编译
   workflow_dispatch:
     inputs:
+      REPO:
+        description: '编译源码仓库'
+        default: 'https://github.com/pbs05/ponwrt.git'
+        required: false
+        type: choice
+        options:
+          - 'https://github.com/pbs05/ponwrt.git'
+          - 'https://github.com/qwe-qaq/ponwrt.git'
+      BRANCH:
+        description: '编译源码分支'
+        default: master
+        required: false
+        type: string
       PACKAGE:
         description: '手动调整插件包，多个请用\n符号隔开。'
         required: false
@@ -44,11 +57,11 @@ jobs:
       #默认密码，仅作提示，修改无用
       WRT_PW: 无
       #源码链接
-      WRT_REPO: https://github.com/pbs05/ponwrt.git
+      WRT_REPO: ${{inputs.REPO || 'https://github.com/pbs05/ponwrt.git'}}
       #源码分支
-      WRT_BRANCH: master
+      WRT_BRANCH: ${{inputs.BRANCH || 'master'}}
       #源码名称
-      WRT_SOURCE: pbs05/ponwrt
+      WRT_SOURCE: ${{inputs.REPO == 'https://github.com/qwe-qaq/ponwrt.git' && 'qwe-qaq/ponwrt' || 'pbs05/ponwrt'}}
       #插件调整
       WRT_PACKAGE: ${{inputs.PACKAGE}}
       #仅输出配置文件
