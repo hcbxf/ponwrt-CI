@@ -7,9 +7,7 @@ on:
   #仅手动清理
   workflow_dispatch:
 
-permissions:
-  contents: write
-  actions: write
+permissions: write-all
 
 jobs:
   auto_clean:

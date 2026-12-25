@@ -19,9 +19,7 @@ on:
         type: boolean
 
 #CI权限
-permissions:
-  contents: write
-  actions: write
+permissions: write-all
 
 #CI任务
 jobs:

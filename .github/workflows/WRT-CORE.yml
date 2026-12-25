@@ -46,6 +46,7 @@ on:
         type: boolean
 
 env:
+  GITHUB_TOKEN: ${{secrets.GITHUB_TOKEN}}
   WRT_CONFIG: ${{inputs.WRT_CONFIG}}
   WRT_THEME: ${{inputs.WRT_THEME}}
   WRT_NAME: ${{inputs.WRT_NAME}}
@@ -63,17 +64,12 @@ jobs:
   core:
     name: ${{inputs.WRT_SOURCE}}
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
-      actions: write
     outputs:
       cache_prefix: ${{steps.initialize-values.outputs.cache_prefix}}
       cache_key: ${{steps.clone-code.outputs.cache_key}}
     steps:
       - name: Checkout Projects
         uses: actions/checkout@main
-        with:
-          persist-credentials: false
 
       - name: Initialization Environment
         env:
@@ -288,7 +284,6 @@ jobs:
       - name: Release Firmware
         uses: softprops/action-gh-release@master
         with:
-          token: ${{secrets.GITHUB_TOKEN}}
           tag_name: ${{env.WRT_CONFIG}}-${{env.WRT_INFO}}-${{env.WRT_BRANCH}}-${{env.WRT_DATE}}
           files: ./wrt/upload/*.*
           body: |
@@ -314,19 +309,16 @@ jobs:
     needs: core
     if: ${{ !inputs.WRT_TEST && needs.core.result == 'success' }}
     runs-on: ubuntu-latest
-    permissions:
-      actions: write
     concurrency:
       group: wrt-cache-rollover-${{github.ref}}-${{needs.core.outputs.cache_prefix}}
       cancel-in-progress: false
     env:
+      GITHUB_TOKEN: ${{secrets.GITHUB_TOKEN}}
       GH_REPO: ${{github.repository}}
       WRT_CACHE_PREFIX: ${{needs.core.outputs.cache_prefix}}
       WRT_CACHE_KEY: ${{needs.core.outputs.cache_key}}
     steps:
       - name: Roll Build Cache
-        env:
-          GH_TOKEN: ${{secrets.GITHUB_TOKEN}}
         run: |
           set -euo pipefail
 

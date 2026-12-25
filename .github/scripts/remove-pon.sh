@@ -61,23 +61,7 @@ sed -i \
 	printf '# CONFIG_FEED_pon_userspace is not set\n'
 } >> .config
 
-DTS_FILE=target/linux/airoha/dts/an7581-fiberhome-hg5585f-common.dtsi
-
-if grep -Fq 'pon0-' "$DTS_FILE"; then
-	echo "PON trigger is still referenced by the HG5585F DTS" >&2
-	exit 1
-fi
-
-if ! grep -Fq 'pon-tx-disable-hog' "$DTS_FILE"; then
-	echo "PON TX_DISABLE GPIO hog is missing from the HG5585F DTS" >&2
-	exit 1
-fi
-
-DEFAULT_OFF_COUNT=$(grep -Fc 'default-state = "off";' "$DTS_FILE" || true)
-if [ "$DEFAULT_OFF_COUNT" -lt 3 ]; then
-	echo "PON LEDs are not forced off in the HG5585F DTS" >&2
-	exit 1
-fi
+! grep -Fq 'pon0-' target/linux/airoha/dts/an7581-fiberhome-hg5585f-common.dtsi
 if sed -n '/^define Device\/fiberhome_hg5585f-common$/,/^endef$/p' \
 	target/linux/airoha/image/an7581.mk | \
 	grep -Eq 'airoha-(xpon|ponctl|pond|paged-bosa)'; then

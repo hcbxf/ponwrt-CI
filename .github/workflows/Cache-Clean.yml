@@ -7,15 +7,17 @@ on:
   #仅手动清理
   workflow_dispatch:
 
-permissions:
-  actions: write
+permissions: write-all
+
+env:
+  GITHUB_TOKEN: ${{secrets.GITHUB_TOKEN}}
 
 jobs:
   cleanup:
     runs-on: ubuntu-latest
     steps:
+      - name: Checkout Projects
+        uses: actions/checkout@main
+
       - name: Cache Clean
-        env:
-          GH_TOKEN: ${{secrets.GITHUB_TOKEN}}
-          GH_REPO: ${{github.repository}}
-        run: gh cache delete --all --repo "$GH_REPO"
+        run: gh cache delete --all

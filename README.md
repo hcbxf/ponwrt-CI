@@ -24,6 +24,7 @@ ponwrt-CI/
 │       ├── WRT-CORE.yml      # 公用编译核心
 │       ├── Auto-Clean.yml    # 手动清理旧 Release / Workflow
 │       └── Cache-Clean.yml   # 手动清理 Actions 缓存
+├── .gitattributes
 └── LICENSE
 ```
 
@@ -36,7 +37,7 @@ ponwrt-CI/
 3. 恢复 `staging_dir`、`toolchain`、`ccache` 缓存
 4. 更新并安装 feeds
 5. 写入 `Config/5585f-cu.txt` 或 `Config/5585f-ct.txt`，执行 `Settings.sh` 调整默认值
-6. 执行 `remove-pon.sh` 应用 `remove-pon.patch`，移除 HG5585F 系列 PON 驱动、DTS 节点/触发器及配置，保持光发射关闭和 PON LED 熄灭
+6. 执行 `remove-pon.sh` 应用 `remove-pon.patch`，移除 HG5585F 系列 PON 驱动、DTS 节点/触发器及配置
 7. 准备 Go/LLVM/Rust 主机工具链
 8. 下载源码、并行编译（失败自动串行重试）
 9. 打包固件并发布 GitHub Release
@@ -66,8 +67,8 @@ ponwrt-CI/
 ## 使用说明
 
 1. 将本目录推送到 GitHub 仓库的默认分支。
-2. 仓库 `Settings → Actions → General` 中允许 Actions 写入仓库内容
-   （Release 需要 `contents: write`，缓存清理需要 `actions: write`）。
+2. 仓库 `Settings → Actions → General` 中允许 Actions 读写仓库内容
+   （Release 与缓存清理需要 `write-all` 权限）。
 3. 在 Actions 页面手动运行 `PONWRT-5585F` 或 `PONWRT-5585F-CT` 开始编译。
 
 编译产物会以 `5585f-cu-pbs05-master-YY.MM.DD-HH.MM.SS` 或
